@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111318"><title>Vaultfolio — Portfolio Tracker</title>
+<style>
+:root{--bg:#0d0f13;--panel:#151922;--panel2:#1b202b;--line:#2a303d;--text:#f3f4f6;--muted:#9aa3b2;--orange:#f59e0b;--green:#39c98a;--red:#ff6b6b;--radius:18px}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#382713 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:980px;margin:auto;padding:22px 16px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#ffbf47,#e8790c);display:grid;place-items:center;color:#17120a;font-weight:900;font-size:20px;box-shadow:0 8px 25px #f59e0b30}.brand h1{font-size:18px;letter-spacing:.4px;margin:0}.brand small{color:var(--muted);display:block;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}.pill{border:1px solid #3c3325;background:#211b12;color:#ffc66b;border-radius:99px;padding:7px 11px;font-size:11px}.hero{background:linear-gradient(120deg,#211b12,#171a22 65%);border:1px solid #44331d;border-radius:24px;padding:23px;margin-bottom:15px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #f59e0b22;border-radius:50%;right:-65px;top:-65px;box-shadow:0 0 0 22px #f59e0b08,0 0 0 48px #f59e0b05}.eyebrow{color:#d6a34e;font-size:11px;text-transform:uppercase;letter-spacing:1.6px}.total{font-size:clamp(30px,7vw,42px);font-weight:750;letter-spacing:-1.5px;margin:7px 0 2px}.sub{color:var(--muted);font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffff08;border:1px solid #ffffff0d;padding:12px;border-radius:14px}.stat label{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:15px;display:block;margin-top:3px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:14px}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.card h2{font-size:15px;margin:0}.muted{color:var(--muted)}.small{font-size:11px}.asset{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.asset:last-child{border:0;padding-bottom:0}.coin{width:39px;height:39px;border-radius:12px;background:#242a36;display:grid;place-items:center;font-weight:800;color:#ffc15c}.assetmain{flex:1;min-width:0}.assetmain b{display:block;font-size:13px}.assetmain small{color:var(--muted);font-size:11px}.assetval{text-align:right}.assetval b{font-size:13px;display:block}.gain{color:var(--green)}.loss{color:var(--red)}.unknown{color:#d9b46d}.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:9px 12px;font-weight:650;font-size:12px;cursor:pointer}.btn.primary{background:var(--orange);color:#1c160b;border-color:var(--orange)}.btn.danger{color:#ff9c9c}.actions{display:flex;gap:8px;flex-wrap:wrap}.barrow{margin:13px 0}.barlabel{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px}.track{height:8px;border-radius:9px;background:#282e39;overflow:hidden}.fill{height:100%;border-radius:9px;background:linear-gradient(90deg,#d97706,#ffc15c)}.notice{background:#211b12;border:1px solid #49351a;color:#d9bd8b;border-radius:12px;padding:11px;font-size:11px;margin-top:12px}.modal{position:fixed;inset:0;background:#000b;display:none;align-items:flex-end;justify-content:center;padding:12px;z-index:5}.modal.show{display:flex}.dialog{width:min(560px,100%);max-height:92vh;overflow:auto;background:#171b24;border:1px solid #3a414f;border-radius:22px;padding:20px}.dialog h2{margin:0 0 15px;font-size:18px}.field{margin:11px 0}.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.field input,.field select{width:100%;background:#0f1218;color:var(--text);border:1px solid #343b49;border-radius:10px;padding:12px;font:inherit;outline:none}.field input:focus,.field select:focus{border-color:var(--orange)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.foot{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.empty{text-align:center;color:var(--muted);padding:24px;font-size:12px}canvas{width:100%;height:180px}.footer{text-align:center;color:#697282;font-size:10px;margin-top:15px}@media(max-width:700px){.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:13px}.wrap{padding:16px 13px 35px}.hero{padding:19px}.modal{align-items:flex-end}.formgrid{grid-template-columns:1fr 1fr}}
+</style></head><body><main class="wrap">
+<header class="top"><div class="brand"><div class="mark">V</div><div><h1>VAULTFOLIO</h1><small>Personal investment tracker</small></div></div><span class="pill" id="modepill">● ONLINE READY</span></header>
+
+<section class="card" id="accountCard" style="margin-bottom:15px">
+ <div class="cardhead"><h2>Akun & Sinkronisasi</h2><span class="small muted" id="syncstatus">Belum masuk</span></div>
+ <div id="signedOut">
+  <div class="small muted" style="margin-bottom:10px">Masuk atau buat akun untuk menyimpan portofolio di cloud dan membukanya dari perangkat lain.</div>
+  <div class="formgrid">
+   <div class="field"><label>Email</label><input id="authEmail" type="email" autocomplete="email" placeholder="email@contoh.com"></div>
+   <div class="field"><label>Password</label><input id="authPassword" type="password" autocomplete="current-password" placeholder="Password akun"></div>
+  </div>
+  <div class="actions"><button class="btn primary" id="loginBtn" type="button">Masuk</button><button class="btn" id="signupBtn" type="button">Buat akun</button></div>
+  <div class="notice">Gunakan email dan password milikmu sendiri. Jangan bagikan password kepada siapa pun.</div>
+ </div>
+ <div id="signedIn" style="display:none">
+  <div class="small muted" id="accountEmail"></div>
+  <div class="actions" style="margin-top:10px"><button class="btn" id="syncBtn" type="button">Sinkronkan sekarang</button><button class="btn danger" id="logoutBtn" type="button">Keluar</button></div>
+ </div>
+</section>
+<section class="hero"><div class="eyebrow">Total aset tercatat</div><div class="total" id="total">Rp0</div><div class="sub">Termasuk saldo tunai dan transaksi tertunda</div><div class="stats"><div class="stat"><label>Total modal diketahui</label><strong id="capital">Rp0</strong></div><div class="stat"><label>Untung / rugi terealisasi*</label><strong id="pl">—</strong></div><div class="stat"><label>Jumlah instrumen</label><strong id="count">0 aset</strong></div></div></section>
+<div class="grid"><section><div class="card"><div class="cardhead"><h2>Portofolio</h2><button class="btn primary" onclick="openForm()">＋ Tambah aset</button></div><div id="assets"></div><div class="notice">*Total untung/rugi di dashboard hanya menghitung aset yang modalnya diketahui. Saldo tunai, pending, dan BTC tanpa data modal tidak dihitung sebagai untung/rugi.</div></div>
+<div class="card"><div class="cardhead"><h2>Ringkasan performa</h2><span class="small muted">Modal vs nilai sekarang</span></div><div id="performance"></div></div></section>
+<section><div class="card"><div class="cardhead"><h2>Komposisi aset</h2></div><canvas id="chart" width="600" height="300"></canvas><div id="legend" class="small muted"></div></div>
+<div class="card"><div class="cardhead"><h2>Kelola data</h2></div><div class="actions"><button class="btn" onclick="backup()">↓ Cadangkan data</button><button class="btn" onclick="document.getElementById('restore').click()">↑ Pulihkan data</button><input id="restore" type="file" accept="application/json" hidden onchange="restoreData(event)"><button class="btn" onclick="openHistory()">Riwayat transaksi</button></div><div class="notice">Data tersimpan lokal dan akan disinkronkan ke cloud setelah kamu masuk. Cadangkan data secara berkala sebagai perlindungan tambahan.</div></div>
+<div class="card"><div class="cardhead"><h2>Catatan awal</h2></div><div class="small muted">RDPU Rp400.000 masih pending. Saldo Indodax Rp447.000 belum dibelikan BTC. Modal BTC belum dimasukkan, sehingga P/L BTC belum dapat dihitung.</div></div></section></div>
+<div class="footer">VAULTFOLIO • Online portfolio tracker</div></main>
+<div class="modal" id="modal"><div class="dialog"><h2 id="formtitle">Tambah aset</h2><form id="assetform"><input type="hidden" id="editid"><div class="field"><label>Nama aset</label><input id="name" required placeholder="Contoh: Bitcoin"></div><div class="formgrid"><div class="field"><label>Kategori</label><select id="category"><option>Reksadana</option><option>Crypto</option><option>Saldo tunai</option><option>Pending</option><option>Lainnya</option></select></div><div class="field"><label>Simbol</label><input id="symbol" placeholder="BTC / RDPU"></div></div><div class="formgrid"><div class="field"><label>Modal / biaya perolehan (Rp)</label><input id="cost" type="number" min="0" step="0.01" placeholder="Kosongkan jika belum tahu"></div><div class="field"><label>Nilai sekarang (Rp)</label><input id="value" type="number" min="0" step="0.01" required></div></div><div class="formgrid"><div class="field"><label>Jumlah unit (opsional)</label><input id="units" type="number" min="0" step="any"></div><div class="field"><label>Harga beli rata-rata / unit (Rp)</label><input id="buyprice" type="number" min="0" step="any"></div></div><div class="field"><label>Catatan</label><input id="note" placeholder="Contoh: pembelian masih diproses"></div><div class="foot"><button type="button" class="btn" onclick="closeForm()">Batal</button><button class="btn primary" type="submit">Simpan aset</button></div></form><div id="deletewrap" style="display:none;margin-top:10px"><button class="btn danger" onclick="deleteAsset()">Hapus aset ini</button></div></div></div>
+<div class="modal" id="history"><div class="dialog"><div class="cardhead"><h2>Riwayat perubahan</h2><button class="btn" onclick="closeHistory()">Tutup</button></div><div id="historylist" class="small muted"></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://bgzzzglmaholaygnzmdr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_1RDWug7VZf2hAbGqf_1p2w_9T8KUYYr";
+const cloudClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let cloudUser = null;
+let cloudReady = false;
+let cloudTimer = null;
+function setCloudStatus(message, online=false){
+ const el=document.getElementById('syncstatus'); if(el) el.textContent=message;
+ const pill=document.getElementById('modepill'); if(pill) pill.textContent=online?'● ONLINE':'● LOCAL / BELUM MASUK';
+}
+function showAuthState(user){
+ cloudUser=user||null;
+ document.getElementById('signedOut').style.display=user?'none':'block';
+ document.getElementById('signedIn').style.display=user?'block':'none';
+ document.getElementById('accountEmail').textContent=user?user.email:'';
+ setCloudStatus(user?'Akun terhubung':'Belum masuk',!!user);
+}
+async function cloudSaveNow(){
+ if(!cloudUser || !data) return;
+ setCloudStatus('Menyinkronkan…',true);
+ const payload={user_id:cloudUser.id,payload:data,updated_at:new Date().toISOString()};
+ const {error}=await cloudClient.from('portfolio_data').upsert(payload,{onConflict:'user_id'});
+ if(error){setCloudStatus('Gagal sinkron: '+error.message,true);return;}
+ setCloudStatus('Tersinkron · '+new Date().toLocaleTimeString('id-ID'),true);
+}
+async function cloudLoad(){
+ if(!cloudUser) return;
+ setCloudStatus('Memuat data cloud…',true);
+ const {data:row,error}=await cloudClient.from('portfolio_data').select('payload').eq('user_id',cloudUser.id).maybeSingle();
+ if(error){setCloudStatus('Gagal memuat: '+error.message,true);return;}
+ if(row && row.payload && Array.isArray(row.payload.assets)){
+   data=row.payload; localStorage.setItem(KEY,JSON.stringify(data)); render();
+ } else {
+   await cloudSaveNow();
+ }
+ setCloudStatus('Tersinkron · '+new Date().toLocaleTimeString('id-ID'),true);
+}
+async function authAction(kind){
+ const email=document.getElementById('authEmail').value.trim();
+ const password=document.getElementById('authPassword').value;
+ if(!email || password.length<8){alert('Masukkan email dan password minimal 8 karakter.');return;}
+ setCloudStatus('Memproses…');
+ let result= kind==='signup'
+   ? await cloudClient.auth.signUp({email,password})
+   : await cloudClient.auth.signInWithPassword({email,password});
+ if(result.error){setCloudStatus('Belum terhubung');alert(result.error.message);return;}
+ if(kind==='signup' && !result.data.session){
+   alert('Akun dibuat. Periksa email untuk konfirmasi, lalu masuk.');
+   setCloudStatus('Menunggu konfirmasi email');return;
+ }
+ cloudUser=result.data.user;
+ showAuthState(cloudUser);
+ await cloudLoad();
+}
+document.addEventListener('DOMContentLoaded',async()=>{
+ document.getElementById('loginBtn').addEventListener('click',()=>authAction('login'));
+ document.getElementById('signupBtn').addEventListener('click',()=>authAction('signup'));
+ document.getElementById('syncBtn').addEventListener('click',cloudSaveNow);
+ document.getElementById('logoutBtn').addEventListener('click',async()=>{await cloudClient.auth.signOut();showAuthState(null);setCloudStatus('Keluar · data lokal tetap ada');});
+ const {data:{session}}=await cloudClient.auth.getSession();
+ if(session){showAuthState(session.user);await cloudLoad();}else{showAuthState(null);}
+ cloudClient.auth.onAuthStateChange(async(event,session)=>{
+   if(event==='SIGNED_IN' && session){showAuthState(session.user);await cloudLoad();}
+   if(event==='SIGNED_OUT'){showAuthState(null);}
+ });
+});
+</script>
+<script>
+const KEY='vaultfolio-v1';let data;
+const seed=[
+{id:'rdpu',name:'RDPU',symbol:'RDPU',category:'Reksadana',cost:1993840,value:2034509,units:1342.9524,buyprice:1484.669,note:'Nilai portofolio terbaru'},
+{id:'rdc',name:'RDC',symbol:'RDC',category:'Reksadana',cost:3375804,value:2831462,units:1097.4022,buyprice:3076.1773,note:'Unit perlu dipastikan setelah penjualan sebagian'},
+{id:'btc',name:'Bitcoin',symbol:'BTC',category:'Crypto',cost:null,value:773337,units:0.00084959,buyprice:null,note:'Modal total belum dimasukkan'},
+{id:'idr',name:'Saldo Indodax',symbol:'IDR',category:'Saldo tunai',cost:null,value:447000,units:null,buyprice:null,note:'Saldo belum dibelikan BTC'},
+{id:'pending',name:'Pembelian RDPU pending',symbol:'PENDING',category:'Pending',cost:null,value:400000,units:null,buyprice:null,note:'Belum masuk nilai RDPU saat ini'}
+];
+function load(){try{data=JSON.parse(localStorage.getItem(KEY))||{assets:seed,history:[]}}catch(e){data={assets:seed,history:[]}}if(!data.assets)data={assets:seed,history:[]};save(false);render()}
+function save(log=true){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ if(log){data.history.unshift({date:new Date().toLocaleString('id-ID'),text:'Data portofolio diperbarui'});data.history=data.history.slice(0,100);localStorage.setItem(KEY,JSON.stringify(data))}
+ if(typeof cloudUser!=='undefined' && cloudUser){
+   clearTimeout(cloudTimer);
+   cloudTimer=setTimeout(()=>cloudSaveNow(),700);
+ }
+}
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+function pl(a){return a.cost===null||a.cost===''?null:Number(a.value)-Number(a.cost)}
+function render(){let total=data.assets.reduce((s,a)=>s+Number(a.value||0),0),known=data.assets.filter(a=>a.cost!==null&&a.cost!==''),capital=known.reduce((s,a)=>s+Number(a.cost),0),profit=known.reduce((s,a)=>s+pl(a),0);document.getElementById('total').textContent=rupiah(total);document.getElementById('capital').textContent=rupiah(capital);let p=document.getElementById('pl');p.textContent=known.length?`${profit>=0?'+':''}${rupiah(profit)}`:'—';p.className=profit>=0?'gain':'loss';document.getElementById('count').textContent=data.assets.length+' aset';document.getElementById('assets').innerHTML=data.assets.map(a=>{let x=pl(a),pct=x!==null&&Number(a.cost)?x/Number(a.cost)*100:null;return `<div class="asset"><div class="coin">${esc((a.symbol||a.name).slice(0,3))}</div><div class="assetmain"><b>${esc(a.name)}</b><small>${esc(a.category)}${a.note?' · '+esc(a.note):''}</small></div><div class="assetval"><b>${rupiah(a.value)}</b><small class="${x===null?'unknown':x>=0?'gain':'loss'}">${x===null?'Modal belum diisi':(x>=0?'+':'')+rupiah(x)+' ('+pct.toFixed(2)+'%)'}</small><div><button class="btn" style="padding:4px 8px;margin-top:4px" onclick="editAsset('${a.id}')">Edit</button></div></div></div>`}).join('')||'<div class="empty">Belum ada aset. Tambahkan aset pertama.</div>';
+document.getElementById('performance').innerHTML=known.map(a=>{let max=Math.max(a.cost,a.value,1),w1=a.cost/max*100,w2=a.value/max*100,x=pl(a);return `<div class="barrow"><div class="barlabel"><b>${esc(a.name)}</b><span class="${x>=0?'gain':'loss'}">${x>=0?'+':''}${rupiah(x)}</span></div><div class="small muted">Modal ${rupiah(a.cost)}</div><div class="track"><div class="fill" style="width:${w2}%"></div></div><div class="small muted" style="margin-top:4px">Nilai sekarang ${rupiah(a.value)}</div></div>`}).join('')||'<div class="empty">Isi modal aset untuk melihat performa.</div>';draw(total)}
+function draw(total){let c=document.getElementById('chart'),ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);let colors=['#f59e0b','#e8790c','#39c98a','#7c8da8','#d9b46d','#8b7cf6'];let vals=data.assets.map(a=>Number(a.value||0)).filter(v=>v>0),sum=vals.reduce((x,y)=>x+y,0),start=-Math.PI/2;data.assets.forEach((a,i)=>{let v=Number(a.value||0);if(!v)return;let end=start+v/sum*Math.PI*2;ctx.beginPath();ctx.arc(300,145,105,start,end);ctx.arc(300,145,68,end,start,true);ctx.closePath();ctx.fillStyle=colors[i%colors.length];ctx.fill();start=end});ctx.fillStyle='#f3f4f6';ctx.textAlign='center';ctx.font='bold 21px system-ui';ctx.fillText('ASET',300,139);ctx.fillStyle='#9aa3b2';ctx.font='14px system-ui';ctx.fillText(rupiah(total).replace(',00',''),300,164);document.getElementById('legend').innerHTML=data.assets.map((a,i)=>`<span style="display:inline-block;margin:5px 10px 0 0"><i style="display:inline-block;width:8px;height:8px;border-radius:3px;background:${colors[i%colors.length]};margin-right:5px"></i>${esc(a.name)}</span>`).join('')}
+function openForm(a){document.getElementById('assetform').reset();document.getElementById('editid').value=a?.id||'';document.getElementById('formtitle').textContent=a?'Edit aset':'Tambah aset';document.getElementById('deletewrap').style.display=a?'block':'none';['name','category','symbol','cost','value','units','buyprice','note'].forEach(k=>{let el=document.getElementById(k);if(a)el.value=a[k]??''});document.getElementById('modal').classList.add('show')}
+function closeForm(){document.getElementById('modal').classList.remove('show')}
+function editAsset(id){let a=data.assets.find(x=>x.id===id);if(a)openForm(a)}
+document.getElementById('assetform').addEventListener('submit',e=>{e.preventDefault();let id=document.getElementById('editid').value||('a'+Date.now());let a={id,name:v('name'),category:v('category'),symbol:v('symbol'),cost:v('cost')===''?null:Number(v('cost')),value:Number(v('value')),units:v('units')===''?null:Number(v('units')),buyprice:v('buyprice')===''?null:Number(v('buyprice')),note:v('note')};let i=data.assets.findIndex(x=>x.id===id);if(i>=0)data.assets[i]=a;else data.assets.push(a);save();closeForm();render()});function v(id){return document.getElementById(id).value}
+function deleteAsset(){let id=v('editid');if(confirm('Hapus aset ini?')){data.assets=data.assets.filter(a=>a.id!==id);save();closeForm();render()}}
+function backup(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='vaultfolio-backup.json';a.click();URL.revokeObjectURL(url)}
+function restoreData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.assets))throw Error();data=d;save();render();alert('Cadangan berhasil dipulihkan.')}catch(err){alert('File cadangan tidak valid.')}};r.readAsText(f);e.target.value=''}
+function openHistory(){document.getElementById('historylist').innerHTML=(data.history||[]).map(h=>`<div style="padding:10px 0;border-bottom:1px solid #2a303d">${esc(h.date)}<br>${esc(h.text)}</div>`).join('')||'Belum ada riwayat.';document.getElementById('history').classList.add('show')}function closeHistory(){document.getElementById('history').classList.remove('show')}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+load();
+</script></body></html>
